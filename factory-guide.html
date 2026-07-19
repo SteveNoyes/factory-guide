@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Build a Factory — A Plain-Language Field Guide</title>
+<meta name="description" content="A plain-language guide to building an AI 'factory' on your own computer — using nothing but folders and text files. No coding required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eee2;
+    --paper-2:#ece4d2;
+    --paper-3:#e4dbc4;
+    --ink:#1b2333;
+    --ink-soft:#43485a;
+    --ink-faint:#6d7180;
+    --accent:#b8400f;        /* brick / stamp */
+    --accent-deep:#8f3109;
+    --teal:#13615f;          /* secondary accent + links */
+    --line:#ccc1a6;          /* graph grid */
+    --stroke:rgba(27,35,51,.18);
+    --stroke-strong:rgba(27,35,51,.42);
+    --shadow:14px 16px 0 rgba(27,35,51,.10);
+    --shadow-sm:6px 7px 0 rgba(27,35,51,.10);
+    --r:4px;
+    --maxw:1080px;
+    --read:none;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    margin:0;
+    font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:30px 30px;
+    background-position:-1px -1px;
+    line-height:1.6;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  /* faint paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:0;
+    opacity:.5;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  a{color:var(--teal); text-underline-offset:3px; text-decoration-thickness:1.5px;}
+  a:hover{color:var(--accent-deep);}
+
+  /* skip link */
+  .skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--paper); padding:10px 16px; z-index:100; border-radius:0 0 var(--r) 0;}
+  .skip:focus{left:0;}
+
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+
+  /* ---------- HEADER / HERO ---------- */
+  header.hero{
+    padding:46px 0 30px;
+  }
+  .eyebrow{
+    font-family:"Space Mono",monospace;
+    font-size:13px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:34px; height:2px; background:var(--accent);}
+  .eyebrow .doc{color:var(--ink-faint);}
+
+  h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:900;
+    font-size:clamp(2.6rem,7.5vw,5.4rem);
+    line-height:.98;
+    letter-spacing:-.015em;
+    margin:0 0 .35em;
+  }
+  h1 .light{font-style:italic; font-weight:500; color:var(--accent);}
+
+  .lede{
+    font-size:clamp(1.12rem,2.1vw,1.42rem);
+    max-width:44ch;
+    color:var(--ink-soft);
+    margin:0 0 30px;
+  }
+  .lede strong{color:var(--ink); font-weight:700;}
+
+  .pills{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .pill{
+    font-family:"Space Mono",monospace; font-size:12.5px; letter-spacing:.04em;
+    background:var(--paper-2); border:1.5px solid var(--stroke);
+    padding:7px 13px; border-radius:100px; color:var(--ink-soft);
+  }
+  .pill b{color:var(--ink);}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:34px 0;}
+  .sec-tag{
+    font-family:"Space Mono",monospace; font-size:12.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--accent-deep); margin-bottom:14px;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  .sec-tag .num{
+    color:var(--ink); background:var(--paper-3); border:1.5px solid var(--stroke);
+    border-radius:var(--r); padding:1px 8px; font-weight:700;
+  }
+  h2{
+    font-family:"Fraunces",Georgia,serif; font-weight:700;
+    font-size:clamp(1.7rem,4.4vw,2.7rem); line-height:1.06; letter-spacing:-.01em;
+    margin:0 0 .5em; max-width:20ch;
+  }
+  h3{
+    font-family:"Fraunces",Georgia,serif; font-weight:600;
+    font-size:1.34rem; line-height:1.2; margin:0 0 .35em; letter-spacing:-.005em;
+  }
+  p{max-width:66ch;}
+  .intro-p{font-size:1.12rem; color:var(--ink-soft); max-width:62ch;}
+  .intro-p strong{color:var(--ink);}
+
+  hr.rule{
+    border:0; height:2px; max-width:var(--maxw);
+    background:repeating-linear-gradient(90deg,var(--stroke) 0 14px, transparent 14px 24px);
+    margin:8px 0;
+  }
+
+  /* ---------- BLUEPRINT DIAGRAM ---------- */
+  .blueprint{
+    background:#1b2333;
+    color:#f3eee2;
+    border-radius:8px;
+    padding:30px 26px 24px;
+    box-shadow:var(--shadow);
+    margin:10px 0 6px;
+    background-image:
+      linear-gradient(rgba(243,238,226,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,238,226,.07) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+  .blueprint .bp-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:"Space Mono",monospace; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:rgba(243,238,226,.62);
+    border-bottom:1px dashed rgba(243,238,226,.28); padding-bottom:12px; margin-bottom:8px;
+    flex-wrap:wrap; gap:6px;
+  }
+  .blueprint svg{display:block; width:100%; height:auto;}
+  .bp-caption{
+    font-family:"Space Mono",monospace; font-size:12px; color:rgba(243,238,226,.6);
+    text-align:center; margin-top:10px; letter-spacing:.04em;
+  }
+
+  /* ---------- ANATOMY GRID ---------- */
+  .anatomy{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:8px;}
+  .part{
+    background:var(--paper-2);
+    border:2px solid var(--ink);
+    border-radius:var(--r);
+    padding:20px 20px 18px;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+  }
+  .part .folder{
+    font-family:"Space Mono",monospace; font-weight:700; font-size:14.5px;
+    color:var(--accent-deep); margin-bottom:2px; display:inline-block;
+    background:var(--paper); padding:2px 8px; border:1.5px solid var(--stroke); border-radius:var(--r);
+  }
+  .part .role{font-family:"Fraunces",serif; font-weight:600; font-size:1.22rem; margin:10px 0 4px;}
+  .part p{font-size:.97rem; color:var(--ink-soft); margin:0; max-width:none;}
+  .part.full{grid-column:1 / -1;}
+
+  /* ---------- CONVEYOR / FLOW ---------- */
+  .flow-intro{max-width:62ch; color:var(--ink-soft); font-size:1.08rem;}
+  .conveyor{
+    display:flex; flex-direction:column; gap:0; margin-top:24px;
+    counter-reset:station;
+  }
+  .station{
+    display:grid; grid-template-columns:64px 1fr; gap:20px; align-items:start;
+    background:var(--paper-2); border:2px solid var(--ink); border-radius:var(--r);
+    padding:18px 22px; box-shadow:var(--shadow-sm); position:relative;
+  }
+  .station .badge{
+    font-family:"Space Mono",monospace; font-weight:700; font-size:1.15rem;
+    width:56px; height:56px; display:flex; align-items:center; justify-content:center;
+    background:var(--ink); color:var(--paper); border-radius:var(--r);
+  }
+  .station h3{margin:0 0 4px; font-size:1.2rem;}
+  .station p{margin:0; font-size:.99rem; color:var(--ink-soft); max-width:62ch;}
+  .station .verb{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-deep);}
+
+  .gate{
+    display:flex; align-items:center; gap:14px; padding:10px 0 10px 26px; margin:2px 0;
+    color:var(--accent-deep); font-weight:600;
+  }
+  .gate .diamond{
+    width:0; height:0; flex:none;
+    border:11px solid transparent; border-bottom-color:var(--accent);
+    position:relative; top:-6px;
+  }
+  .gate .diamond::after{
+    content:""; position:absolute; left:-11px; top:11px;
+    border:11px solid transparent; border-top-color:var(--accent);
+  }
+  .gate .glabel{font-family:"Space Mono",monospace; font-size:12.5px; letter-spacing:.04em; text-transform:none;}
+  .gate .glabel b{color:var(--ink);}
+
+  /* ---------- JOB CARD ---------- */
+  .jobcard{
+    background:var(--paper-2); border:2px solid var(--ink); border-radius:var(--r);
+    box-shadow:var(--shadow); overflow:hidden; margin-top:6px;
+  }
+  .jobcard .jc-top{
+    background:var(--ink); color:var(--paper); padding:12px 20px;
+    font-family:"Space Mono",monospace; font-size:13px; letter-spacing:.06em;
+    display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  }
+  .jobcard .jc-top .tag{color:rgba(243,238,226,.6);}
+  .jc-body{display:grid; grid-template-columns:repeat(3,1fr); }
+  .jc-col{padding:18px 20px; border-right:1.5px dashed var(--stroke);}
+  .jc-col:last-child{border-right:0;}
+  .jc-col h4{
+    margin:0 0 10px; font-family:"Space Mono",monospace; font-size:12px;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep);
+    display:flex; align-items:center; gap:8px;
+  }
+  .jc-col h4 .n{background:var(--paper-3); border:1.5px solid var(--stroke); border-radius:3px; padding:0 6px; color:var(--ink);}
+  .jc-col p{margin:0; font-size:.95rem; color:var(--ink-soft); max-width:none;}
+  .jc-foot{background:var(--paper-3); border-top:2px solid var(--ink); padding:12px 20px; font-weight:600; font-size:.98rem; display:flex; align-items:center; gap:10px;}
+  .jc-foot .stop{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.1em; background:var(--accent); color:var(--paper); padding:3px 9px; border-radius:3px; text-transform:uppercase;}
+
+  /* ---------- RULES ---------- */
+  .rules{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:8px; counter-reset:rule;}
+  .rulecard{
+    background:var(--paper-2); border-left:5px solid var(--accent); border-top:2px solid var(--ink);
+    border-right:2px solid var(--ink); border-bottom:2px solid var(--ink);
+    border-radius:var(--r); padding:16px 18px; box-shadow:var(--shadow-sm); position:relative;
+  }
+  .rulecard::before{
+    counter-increment:rule; content:counter(rule,decimal-leading-zero);
+    font-family:"Space Mono",monospace; font-weight:700; font-size:12px; color:var(--accent-deep);
+    position:absolute; top:14px; right:16px; opacity:.7;
+  }
+  .rulecard b{font-family:"Fraunces",serif; font-weight:600; font-size:1.08rem; display:block; margin-bottom:3px;}
+  .rulecard span{font-size:.95rem; color:var(--ink-soft);}
+
+  /* ---------- BUILD STEPS ---------- */
+  .steps{counter-reset:step; margin-top:14px;}
+  .step{
+    display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:start;
+    padding:6px 0 26px; position:relative;
+  }
+  .step:not(:last-child)::after{
+    content:""; position:absolute; left:23px; top:54px; bottom:-2px; width:2px;
+    background:repeating-linear-gradient(var(--stroke-strong) 0 6px, transparent 6px 12px);
+  }
+  .step .snum{
+    counter-increment:step; content:counter(step);
+    font-family:"Fraunces",serif; font-weight:900; font-size:1.35rem;
+    width:48px; height:48px; flex:none; border-radius:50%;
+    background:var(--accent); color:var(--paper);
+    display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm);
+    z-index:1;
+  }
+  .step .scontent{padding-top:2px;}
+  .step h3{margin:6px 0 6px;}
+  .step p{font-size:1rem; color:var(--ink-soft);}
+  .step p strong{color:var(--ink);}
+
+  .howbox{
+    background:var(--paper-2); border:1.5px solid var(--stroke); border-radius:var(--r);
+    padding:12px 16px; margin-top:12px; font-size:.93rem; color:var(--ink-soft);
+  }
+  .howbox .h{font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); display:block; margin-bottom:6px;}
+  .howbox b{color:var(--ink);}
+  kbd{
+    font-family:"Space Mono",monospace; font-size:.85em; background:var(--paper); border:1.5px solid var(--stroke);
+    border-bottom-width:3px; border-radius:4px; padding:1px 7px; color:var(--ink); white-space:nowrap;
+  }
+
+  /* ---------- CODE / TREE BLOCK ---------- */
+  .codeblock{position:relative; margin-top:14px;}
+  pre{
+    background:var(--ink); color:#f3eee2; border-radius:8px; box-shadow:var(--shadow);
+    padding:22px 22px; overflow-x:auto; margin:0;
+    font-family:"Space Mono",monospace; font-size:13.5px; line-height:1.85;
+    tab-size:2;
+  }
+  pre .c{color:#9aa0b3;}            /* comment */
+  pre .f{color:#f0a072;}            /* file */
+  pre .d{color:#7fd0cd;}            /* folder accent */
+  .copybtn{
+    position:absolute; top:14px; right:14px;
+    font-family:"Space Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+    background:var(--accent); color:var(--paper); border:0; border-radius:4px; padding:7px 12px;
+    cursor:pointer; box-shadow:3px 3px 0 rgba(0,0,0,.25);
+  }
+  .copybtn:hover{background:var(--accent-deep);}
+  .copybtn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(0,0,0,.25);}
+
+  .template-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;}
+  .tmpl h3{font-size:1.05rem; font-family:"Space Mono",monospace; font-weight:700; color:var(--accent-deep); letter-spacing:.02em;}
+  .tmpl pre{font-size:12.5px; line-height:1.7;}
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    background:var(--paper-3);
+    border:2px solid var(--ink);
+    border-radius:var(--r);
+    padding:24px 26px; box-shadow:var(--shadow); margin-top:8px;
+    position:relative;
+  }
+  .callout::before{
+    content:"⚠"; position:absolute; top:-16px; left:22px;
+    background:var(--accent); color:var(--paper); width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:18px;
+    box-shadow:var(--shadow-sm);
+  }
+  .callout h2{margin-top:6px;}
+  .callout ul{margin:14px 0 0; padding:0; list-style:none;}
+  .callout li{padding:9px 0 9px 30px; position:relative; color:var(--ink-soft); font-size:1rem; border-top:1.5px dashed var(--stroke);}
+  .callout li:first-child{border-top:0;}
+  .callout li::before{content:""; position:absolute; left:4px; top:18px; width:9px; height:9px; background:var(--accent); transform:rotate(45deg);}
+  .callout li b{color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:2px solid var(--ink); margin-top:30px; padding:34px 0 56px;
+    font-family:"Space Mono",monospace; font-size:13px; color:var(--ink-faint); letter-spacing:.02em;
+  }
+  footer .big{font-family:"Fraunces",serif; font-style:italic; font-weight:500; font-size:1.5rem; color:var(--ink); letter-spacing:0; margin-bottom:14px; max-width:30ch;}
+
+  /* ---------- ANIMATION ---------- */
+  .reveal{opacity:0; transform:translateY(18px);}
+  .revealed{animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  @keyframes rise{to{opacity:1; transform:none;}}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none;}
+    .revealed{animation:none;}
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:780px){
+    body{font-size:16.5px; background-size:26px 26px;}
+    .anatomy{grid-template-columns:1fr;}
+    .rules{grid-template-columns:1fr;}
+    .jc-body{grid-template-columns:1fr;}
+    .jc-col{border-right:0; border-bottom:1.5px dashed var(--stroke);}
+    .jc-col:last-child{border-bottom:0;}
+    .template-grid{grid-template-columns:1fr;}
+    .station{grid-template-columns:48px 1fr; gap:14px; padding:16px;}
+    .station .badge{width:44px; height:44px; font-size:1rem;}
+  }
+
+  /* ---------- PRINT ---------- */
+  @media print{
+    body{background:#fff; font-size:11.5pt;}
+    body::before{display:none;}
+    .copybtn,.skip{display:none;}
+    .blueprint{background:#fff; color:#000; box-shadow:none; border:1px solid #000;}
+    .blueprint svg{filter:invert(1) hue-rotate(180deg);}
+    pre{background:#f4f4f4; color:#000; box-shadow:none; border:1px solid #999;}
+    pre .c,pre .f,pre .d{color:#000;}
+    .part,.station,.jobcard,.rulecard,.callout,.howbox{box-shadow:none; break-inside:avoid;}
+    section{padding:14px 0;}
+    a{color:#000; text-decoration:underline;}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+
+  <!-- ======================= HERO ======================= -->
+  <header class="hero">
+    <div class="eyebrow">Field Guide <span class="doc">· no coding required</span></div>
+    <h1>How to build a<br><span class="light">factory.</span></h1>
+    <p class="lede">A “factory” sounds technical. It isn’t. It’s just a <strong>folder of plain notes</strong> that walks your AI assistant through a job — one numbered step at a time — and <strong>stops for you to check the work</strong> between each step. This guide shows you how to build one yourself.</p>
+    <div class="pills">
+      <span class="pill"><b>0</b> apps to install</span>
+      <span class="pill"><b>1</b> folder on your computer</span>
+      <span class="pill">Folders + text files <b>only</b></span>
+      <span class="pill">≈ <b>30 min</b> to your first one</span>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <main id="main">
+
+  <!-- ======================= WHAT IS IT ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">01</span> The idea, in plain words</div>
+    <h2>A factory turns a fuzzy request into finished, double-checked work.</h2>
+    <p class="intro-p">Most people ask an AI for everything at once: <em>“Build me the whole thing.”</em> It often misunderstands, skips a step, or invents something. A <strong>factory</strong> fixes that by breaking the job into small, labeled stations and laying them out as folders on your computer.</p>
+    <p class="intro-p">The AI opens the right folder, reads the short note inside, does <strong>only that one step</strong>, writes the result into an “out tray,” and then <strong>stops so you can look</strong>. You approve or correct it, and it moves to the next station. The folders <em>are</em> the machine — there’s nothing to install and nothing running in the background.</p>
+    <p class="intro-p">Because every step’s instructions live in their own little file, the AI only ever loads what it needs for the step it’s on. That’s the whole trick: <strong>small notes, clear order, and a human checkpoint between every step.</strong></p>
+  </section>
+
+  <!-- ======================= BLUEPRINT ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">02</span> The floor plan</div>
+    <h2>What’s inside the building.</h2>
+    <p class="intro-p">Here is the whole factory as a floor plan. Every room is just a folder; every sign is just a plain text file. The next section explains each one.</p>
+
+    <div class="blueprint">
+      <div class="bp-head"><span>FIG. 1 — FACTORY FLOOR PLAN</span><span>folders &amp; notes only</span></div>
+      <svg viewBox="0 0 1000 470" role="img" aria-label="A schematic floor plan of an AI factory. A front-door card labeled CLAUDE.md (the master instructions) leads to a reception desk labeled CONTEXT.md (the directory). Three supply rooms sit along the top: a settings binder labeled _config, a supply room labeled shared, and a toolbox labeled skills. The largest area is a workshop labeled workspaces, containing an in-tray labeled input, a row of six numbered work stations labeled stages 01 through 06, and an out-tray labeled output.">
+        <defs>
+          <style>
+            .rm{fill:none;stroke:#f3eee2;stroke-width:2;}
+            .rmf{fill:rgba(243,238,226,.05);stroke:#f3eee2;stroke-width:2;}
+            .lbl{font-family:'Space Mono',monospace;fill:#f3eee2;font-size:14px;font-weight:700;}
+            .sub{font-family:'Hanken Grotesk',sans-serif;fill:rgba(243,238,226,.72);font-size:12px;}
+            .acc{fill:none;stroke:#e08a4f;stroke-width:2.5;}
+            .accf{fill:#e08a4f;}
+            .accfill{fill:rgba(224,138,79,.16);stroke:#e08a4f;stroke-width:2;}
+            .dash{stroke:rgba(243,238,226,.5);stroke-width:2;stroke-dasharray:5 6;fill:none;}
+            .stn{fill:rgba(243,238,226,.08);stroke:#f3eee2;stroke-width:1.6;}
+            .stnn{font-family:'Space Mono',monospace;fill:#e08a4f;font-size:13px;font-weight:700;}
+            .stnt{font-family:'Hanken Grotesk',sans-serif;fill:rgba(243,238,226,.8);font-size:10px;}
+          </style>
+        </defs>
+
+        <!-- front door card -->
+        <rect class="accfill" x="20" y="24" width="210" height="86" rx="4"/>
+        <text class="lbl" x="34" y="52" style="fill:#e08a4f">CLAUDE.md</text>
+        <text class="sub" x="34" y="72">▸ the master instructions</text>
+        <text class="sub" x="34" y="90">▸ pinned to the front door</text>
+
+        <!-- reception -->
+        <rect class="rmf" x="20" y="128" width="210" height="78" rx="4"/>
+        <text class="lbl" x="34" y="156">CONTEXT.md</text>
+        <text class="sub" x="34" y="176">▸ the reception desk:</text>
+        <text class="sub" x="34" y="193">  “for X, go to room Y”</text>
+
+        <!-- arrow down -->
+        <line class="dash" x1="125" y1="110" x2="125" y2="128"/>
+        <line class="acc" x1="230" y1="167" x2="276" y2="167"/>
+        <path class="accf" d="M276 161 l12 6 l-12 6 z"/>
+
+        <!-- top supply rooms -->
+        <rect class="rm" x="300" y="24" width="200" height="92" rx="4"/>
+        <text class="lbl" x="314" y="50">_config/</text>
+        <text class="sub" x="314" y="70">the settings binder —</text>
+        <text class="sub" x="314" y="87">rules &amp; facts, set once</text>
+
+        <rect class="rm" x="516" y="24" width="200" height="92" rx="4"/>
+        <text class="lbl" x="530" y="50">shared/</text>
+        <text class="sub" x="530" y="70">the supply room —</text>
+        <text class="sub" x="530" y="87">reusable parts, examples</text>
+
+        <rect class="rm" x="732" y="24" width="200" height="92" rx="4"/>
+        <text class="lbl" x="746" y="50">skills/</text>
+        <text class="sub" x="746" y="70">the toolbox —</text>
+        <text class="sub" x="746" y="87">short how-to cards</text>
+
+        <!-- workshop outline -->
+        <rect class="accf" x="300" y="150" width="632" height="26" rx="3"/>
+        <text x="316" y="169" style="font-family:'Space Mono',monospace;fill:#1b2333;font-size:14px;font-weight:700">workspaces/  ·  THE WORKSHOPS (one per kind of job)</text>
+        <rect class="rm" x="300" y="150" width="632" height="296" rx="4"/>
+
+        <!-- in tray -->
+        <rect class="stn" x="318" y="200" width="120" height="220" rx="4"/>
+        <text class="stnn" x="378" y="232" text-anchor="middle">input/</text>
+        <text class="stnt" x="378" y="252" text-anchor="middle">IN TRAY</text>
+        <text class="stnt" x="378" y="268" text-anchor="middle">drop raw</text>
+        <text class="stnt" x="378" y="282" text-anchor="middle">materials</text>
+
+        <!-- conveyor stations -->
+        <g>
+          <rect class="stn" x="456" y="200" width="118" height="100" rx="4"/>
+          <text class="stnn" x="515" y="244" text-anchor="middle">01–02</text>
+          <text class="stnt" x="515" y="262" text-anchor="middle">explore ·</text>
+          <text class="stnt" x="515" y="276" text-anchor="middle">clarify</text>
+
+          <rect class="stn" x="592" y="200" width="118" height="100" rx="4"/>
+          <text class="stnn" x="651" y="244" text-anchor="middle">03–04</text>
+          <text class="stnt" x="651" y="262" text-anchor="middle">plan ·</text>
+          <text class="stnt" x="651" y="276" text-anchor="middle">build</text>
+
+          <rect class="stn" x="728" y="200" width="118" height="100" rx="4"/>
+          <text class="stnn" x="787" y="244" text-anchor="middle">05–06</text>
+          <text class="stnt" x="787" y="262" text-anchor="middle">review ·</text>
+          <text class="stnt" x="787" y="276" text-anchor="middle">hand off</text>
+        </g>
+
+        <!-- conveyor arrows between station groups -->
+        <line class="acc" x1="438" y1="250" x2="454" y2="250"/><path class="accf" d="M454 244 l12 6 l-12 6 z"/>
+        <line class="acc" x1="574" y1="250" x2="590" y2="250"/><path class="accf" d="M590 244 l12 6 l-12 6 z"/>
+        <line class="acc" x1="710" y1="250" x2="726" y2="250"/><path class="accf" d="M726 244 l12 6 l-12 6 z"/>
+
+        <!-- checkpoints (diamonds) under conveyor -->
+        <g>
+          <path class="accf" d="M515 322 l9 9 l-9 9 l-9 -9 z"/>
+          <path class="accf" d="M651 322 l9 9 l-9 9 l-9 -9 z"/>
+          <path class="accf" d="M787 322 l9 9 l-9 9 l-9 -9 z"/>
+          <text class="stnt" x="651" y="356" text-anchor="middle" style="fill:#e08a4f;font-family:'Space Mono',monospace;letter-spacing:.1em">◆  YOU CHECK THE WORK AT EVERY STOP  ◆</text>
+        </g>
+
+        <!-- out tray -->
+        <rect class="stn" x="864" y="200" width="50" height="100" rx="4"/>
+        <text class="stnn" x="889" y="244" text-anchor="middle" transform="rotate(90 889 244)">output/</text>
+
+        <!-- footer note inside workshop -->
+        <text class="sub" x="318" y="404">Each station writes its result to the OUT TRAY. The next station reads it from there — that hand-off is the entire “memory” of the factory.</text>
+      </svg>
+      <div class="bp-caption">Nothing here is software. Every box is a folder; every label is a plain text file you can open and edit.</div>
+    </div>
+  </section>
+
+  <!-- ======================= ANATOMY ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">03</span> The parts, one by one</div>
+    <h2>Every folder has a plain-English job.</h2>
+    <div class="anatomy">
+      <div class="part">
+        <span class="folder">CLAUDE.md</span>
+        <div class="role">The “Start Here” card</div>
+        <p>A note pinned to the front door. It tells the AI who it’s helping, how the place works, the naming habits, and the rules it must <em>never</em> break. This is the one note that’s always open.</p>
+      </div>
+      <div class="part">
+        <span class="folder">CONTEXT.md</span>
+        <div class="role">The reception desk</div>
+        <p>A tiny directory. It says, in effect, “If you want to do <em>this</em>, go to <em>that</em> workshop and start at station 01.” Its only job is pointing the AI to the right place.</p>
+      </div>
+      <div class="part">
+        <span class="folder">_config/</span>
+        <div class="role">The settings binder</div>
+        <p>The facts and rules you write down <em>once</em>: your tone of voice, your do’s and don’ts, any fixed values. Set it up at the start and reuse it on every job. Change a rule here and the whole factory follows it.</p>
+      </div>
+      <div class="part">
+        <span class="folder">shared/</span>
+        <div class="role">The supply room</div>
+        <p>Reusable parts, finished examples, and reference material — kept in <em>one</em> place so there’s a single correct copy of each. The AI pulls from here instead of reinventing things.</p>
+      </div>
+      <div class="part">
+        <span class="folder">skills/</span>
+        <div class="role">The toolbox</div>
+        <p>A few short “how-to” cards for jobs you repeat — like <em>“how to build one”</em> or <em>“how to inspect one.”</em> Each is a small note the AI can pick up and follow.</p>
+      </div>
+      <div class="part">
+        <span class="folder">workspaces/</span>
+        <div class="role">The workshops</div>
+        <p>One workshop per <em>kind</em> of job. Each holds an <b>in tray</b> (<span style="font-family:'Space Mono',monospace;font-size:.9em">input/</span>), a row of numbered <b>stations</b> (<span style="font-family:'Space Mono',monospace;font-size:.9em">stages/01…06</span>), and an <b>out tray</b> (<span style="font-family:'Space Mono',monospace;font-size:.9em">output/</span>). This is where the work actually happens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FLOW ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">04</span> How the work flows</div>
+    <h2>Six stations, with you between each one.</h2>
+    <p class="flow-intro">Inside a workshop, the job moves down a short assembly line. Each station does one thing and then hands its result to the next. The diamond between stations is <strong>you</strong> — the AI stops, shows you what it made, and waits for your “go.”</p>
+
+    <div class="conveyor">
+      <div class="station">
+        <div class="badge">01</div>
+        <div><span class="verb">Look first</span><h3>Explore</h3><p>Read the request and look around the supply room. Figure out what already exists and what’s needed. <em>No building yet.</em></p></div>
+      </div>
+      <div class="gate"><span class="diamond"></span><span class="glabel"><b>Checkpoint:</b> you confirm it understood the job.</span></div>
+
+      <div class="station">
+        <div class="badge">02</div>
+        <div><span class="verb">Ask, don’t assume</span><h3>Clarify</h3><p>Ask you the few questions that actually matter — one at a time — and lock down exactly what’s in and out of scope.</p></div>
+      </div>
+      <div class="gate"><span class="diamond"></span><span class="glabel"><b>Checkpoint:</b> you lock the scope.</span></div>
+
+      <div class="station">
+        <div class="badge">03</div>
+        <div><span class="verb">Write the plan</span><h3>Plan / Spec</h3><p>Turn the answers into a one-page plan: what gets built, which parts get reused, what the rules require. Still no building.</p></div>
+      </div>
+      <div class="gate"><span class="diamond"></span><span class="glabel"><b>Checkpoint:</b> you approve the plan before anything is made.</span></div>
+
+      <div class="station">
+        <div class="badge">04</div>
+        <div><span class="verb">Make it</span><h3>Build</h3><p>Build to the approved plan, reusing the supply-room parts. The AI checks its own work against the rulebook as it goes.</p></div>
+      </div>
+      <div class="gate"><span class="diamond"></span><span class="glabel"><b>Checkpoint:</b> you look at the draft.</span></div>
+
+      <div class="station">
+        <div class="badge">05</div>
+        <div><span class="verb">Inspect</span><h3>Review</h3><p>A fresh pass, as an inspector — <em>not</em> the builder. It checks the result against the plan and flags problems by how serious they are.</p></div>
+      </div>
+      <div class="gate"><span class="diamond"></span><span class="glabel"><b>Checkpoint:</b> you decide which fixes to make.</span></div>
+
+      <div class="station">
+        <div class="badge">06</div>
+        <div><span class="verb">Deliver</span><h3>Hand off</h3><p>Produce the finished file plus a short summary of what changed and anything that still needs a human sign-off. Done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= JOB CARD ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">05</span> What’s on each station’s note</div>
+    <h2>The job card: three short lists.</h2>
+    <p class="intro-p">Every station folder holds one small note (a <span style="font-family:'Space Mono',monospace;font-size:.92em">CONTEXT.md</span> file). It always has the same simple shape — three lists and a “stop.” Once you’ve seen one, you’ve seen them all.</p>
+
+    <div class="jobcard">
+      <div class="jc-top"><span>STATION 04 · BUILD</span><span class="tag">job card · CONTEXT.md</span></div>
+      <div class="jc-body">
+        <div class="jc-col">
+          <h4><span class="n">A</span> Inputs</h4>
+          <p>What to read before starting — usually the previous station’s out-tray result, plus the rules that apply.</p>
+        </div>
+        <div class="jc-col">
+          <h4><span class="n">B</span> Process</h4>
+          <p>The steps to follow for this station, and nothing more. Short and specific, so the AI stays in its lane.</p>
+        </div>
+        <div class="jc-col">
+          <h4><span class="n">C</span> Outputs</h4>
+          <p>Exactly what to produce and where to put it — a named file dropped into the out tray for the next station.</p>
+        </div>
+      </div>
+      <div class="jc-foot"><span class="stop">Stop</span> Show me the result. I approve or correct it before the next station begins.</div>
+    </div>
+  </section>
+
+  <!-- ======================= RULES ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">06</span> Why it works</div>
+    <h2>Seven habits that make a factory reliable.</h2>
+    <div class="rules">
+      <div class="rulecard"><b>Look before you build</b><span>No work happens until the plan is approved. Misunderstandings get caught while they’re still cheap to fix.</span></div>
+      <div class="rulecard"><b>You’re the inspector</b><span>The AI recommends; <em>you</em> decide. There’s a human checkpoint after every station — never a straight shot to the end.</span></div>
+      <div class="rulecard"><b>Everything is a plain note</b><span>Every result is a readable file you can open, check, and edit. Nothing is hidden inside the machine.</span></div>
+      <div class="rulecard"><b>One correct copy</b><span>Each rule and reusable part lives in exactly one place. Fix it once and the whole factory updates.</span></div>
+      <div class="rulecard"><b>The builder doesn’t grade itself</b><span>The review station is a separate step with fresh eyes — no “marking your own homework.”</span></div>
+      <div class="rulecard"><b>Only read what this step needs</b><span>Each note loads just its own materials, so the AI stays focused and doesn’t drift off course.</span></div>
+      <div class="rulecard"><b>Set it up once, use it forever</b><span>You build the factory a single time. After that, every new job just runs through it.</span></div>
+      <div class="rulecard"><b>Numbered order, every time</b><span>Folder numbers <em>are</em> the running order. The same job runs the same way, start to finish, repeatably.</span></div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ======================= BUILD YOUR OWN ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">07</span> Build your own — step by step</div>
+    <h2>You only need a folder and a text editor.</h2>
+    <p class="intro-p">A factory is just folders and plain text files, so you can make one by hand — no coding. A <strong>.md file</strong> is simply a plain text file (the kind you’d make in Notepad or TextEdit); the “.md” just lets it carry light formatting like headings. Follow these eight steps.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Make the main folder</h3>
+          <p>On your Desktop, create one new folder and name it <kbd>my-factory</kbd>. Everything lives inside it.</p>
+          <div class="howbox"><span class="h">How to make a folder</span><b>Windows:</b> right-click the Desktop → <em>New → Folder</em>.&nbsp;&nbsp;<b>Mac:</b> right-click the Desktop → <em>New Folder</em>.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Add the rooms</h3>
+          <p>Inside <kbd>my-factory</kbd>, make four more folders: <kbd>_config</kbd>, <kbd>shared</kbd>, <kbd>skills</kbd>, and <kbd>workspaces</kbd>. These are your settings binder, supply room, toolbox, and workshops.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Write the “Start Here” card</h3>
+          <p>In <kbd>my-factory</kbd>, create a text file named <kbd>CLAUDE.md</kbd>. In plain words, tell the AI who it’s helping, that it should <strong>walk the stations in order and stop after each one</strong>, and list any rules it must never break. (Use the starter on the right.)</p>
+          <div class="howbox"><span class="h">How to make a text file</span><b>Windows:</b> open <em>Notepad</em>, then <em>Save As</em> and type the name with quotes — <kbd>"CLAUDE.md"</kbd> — so it doesn’t add “.txt”.&nbsp;&nbsp;<b>Mac:</b> open <em>TextEdit</em>, choose <em>Format → Make Plain Text</em>, then save as <kbd>CLAUDE.md</kbd>.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Write the reception sign</h3>
+          <p>Next to it, create <kbd>CONTEXT.md</kbd>. Keep it tiny: a short list that says which workshop to use for which kind of request, and to start at station 01.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Build your first workshop</h3>
+          <p>Inside <kbd>workspaces</kbd>, make a folder for your job (e.g. <kbd>my-first-job</kbd>). Inside <em>that</em>, make three folders: <kbd>input</kbd>, <kbd>output</kbd>, and <kbd>stages</kbd>. Inside <kbd>stages</kbd>, make six folders: <kbd>01-explore</kbd> through <kbd>06-handoff</kbd>. Drop one <kbd>CONTEXT.md</kbd> job card into each — three short lists and a “stop” (use the template on the right).</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Write down your rules once</h3>
+          <p>In <kbd>_config</kbd>, add a file or two for the things that never change — your tone of voice, your do’s and don’ts, any fixed facts. This is what makes the factory <em>yours</em>, and you only do it once.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Connect it to your AI</h3>
+          <p>Open your AI assistant and start a <strong>Project</strong>. Paste the contents of your <kbd>CLAUDE.md</kbd> into its custom instructions so it’s always loaded. If your plan lets the AI read files on your computer, point it at the <kbd>my-factory</kbd> folder; if not, you can upload the folder or paste files in as you go.</p>
+          <div class="howbox"><span class="h">Worth checking first</span> The exact way to give an AI access to a folder depends on the tool and your plan. If you’re in a workplace, confirm with whoever manages your software what’s allowed — especially before using any real or sensitive material.</div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="snum"></div>
+        <div class="scontent">
+          <h3>Run it</h3>
+          <p>Drop your raw materials into the workshop’s <kbd>input</kbd> folder, then tell the AI what you want — for example, <em>“Build the thing described in my-first-job, starting at station 01.”</em> It reads the Start Here card, goes to station 01, does the work, and <strong>stops for you to check</strong>. Approve, and it walks the rest of the line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= STARTER FILES ======================= -->
+  <section class="reveal">
+    <div class="sec-tag"><span class="num">08</span> Copy-paste starters</div>
+    <h2>The whole shape, ready to copy.</h2>
+    <p class="intro-p">Here’s the full folder layout and two starter notes. Copy the layout to picture the finished factory, then use the two templates to fill in your “Start Here” card and your first job card.</p>
+
+    <div class="codeblock">
+      <button class="copybtn" data-target="tree">Copy</button>
+      <pre id="tree"><span class="c"># Your finished factory — every line is a folder or a plain text file</span>
+my-factory/
+├── <span class="f">CLAUDE.md</span>            <span class="c"># the "Start Here" card (also paste into your AI Project)</span>
+├── <span class="f">CONTEXT.md</span>           <span class="c"># the reception desk: which workshop for which job</span>
+├── <span class="d">_config/</span>             <span class="c"># the settings binder — your rules &amp; facts, set once</span>
+│   ├── <span class="f">voice-and-rules.md</span>
+│   └── <span class="f">facts.md</span>
+├── <span class="d">shared/</span>              <span class="c"># the supply room — reusable parts &amp; examples</span>
+│   ├── <span class="d">examples/</span>
+│   └── <span class="d">parts/</span>
+├── <span class="d">skills/</span>              <span class="c"># the toolbox — short how-to cards</span>
+│   └── <span class="d">build-it/</span>
+│       └── <span class="f">SKILL.md</span>
+└── <span class="d">workspaces/</span>           <span class="c"># the workshops — one per kind of job</span>
+    └── <span class="d">my-first-job/</span>
+        ├── <span class="d">input/</span>        <span class="c"># IN TRAY — drop raw materials here</span>
+        ├── <span class="d">output/</span>       <span class="c"># OUT TRAY — each station's result lands here</span>
+        ├── <span class="f">CONTEXT.md</span>    <span class="c"># this workshop's station map</span>
+        └── <span class="d">stages/</span>
+            ├── <span class="d">01-explore/</span>   → <span class="f">CONTEXT.md</span>
+            ├── <span class="d">02-clarify/</span>   → <span class="f">CONTEXT.md</span>
+            ├── <span class="d">03-plan/</span>      → <span class="f">CONTEXT.md</span>
+            ├── <span class="d">04-build/</span>     → <span class="f">CONTEXT.md</span>
+            ├── <span class="d">05-review/</span>    → <span class="f">CONTEXT.md</span>
+            └── <span class="d">06-handoff/</span>   → <span class="f">CONTEXT.md</span></pre>
+    </div>
+
+    <div class="template-grid">
+      <div class="tmpl codeblock">
+        <h3>Starter: CLAUDE.md</h3>
+        <button class="copybtn" data-target="t-claude">Copy</button>
+        <pre id="t-claude"><span class="c"># My Factory — Start Here</span>
+
+You are my work partner. Help me
+produce finished, double-checked work.
+
+<span class="c">## How this place works</span>
+- Walk the numbered station folders
+  in order, top to bottom.
+- Do ONLY the current station's job.
+- Write each result into that
+  workshop's output/ folder.
+- STOP after every station and show
+  me the result. Wait for my "go."
+
+<span class="c">## Where to start</span>
+- Read CONTEXT.md to pick the
+  workshop, then start at station 01.
+
+<span class="c">## Rules you must not break</span>
+- Recommend, then let me decide.
+- Never invent facts. If something
+  is missing, ask me.
+- &lt;add your own rules here&gt;</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: a station's CONTEXT.md</h3>
+        <button class="copybtn" data-target="t-stage">Copy</button>
+        <pre id="t-stage"><span class="c"># Station 04: Build</span>
+
+<span class="c">## Inputs  (what to read first)</span>
+- output/03-plan.md   (the plan)
+- _config/voice-and-rules.md
+
+<span class="c">## Process  (what to do here)</span>
+1. Read the plan and the rules.
+2. Build exactly what the plan says.
+3. Reuse parts from shared/.
+4. Check your work against the rules
+   and note anything off.
+
+<span class="c">## Outputs  (what to produce)</span>
+- output/04-draft.md
+  (the result, for the next station)
+
+<span class="c">## Stop</span>
+Show me the draft. I approve or
+correct it before station 05.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CAVEAT ======================= -->
+  <section class="reveal">
+    <div class="callout">
+      <h2>Before you trust it with real work</h2>
+      <p style="color:var(--ink-soft); max-width:64ch;">A factory <strong>organizes and documents</strong> the work beautifully — but it can’t <em>force</em> anything. Every rule is a polite instruction the AI follows, not a lock. That makes your judgment the most important part of the system, especially for anything sensitive or regulated.</p>
+      <ul>
+        <li><b>Keep your human sign-off.</b> The factory is a helper and a paper trail, not an approval. Final review still belongs to you and the right people.</li>
+        <li><b>Mind what you put in.</b> Don’t feed it confidential or regulated material until you’ve confirmed your tool’s data-handling and cleared it with whoever needs to clear it.</li>
+        <li><b>Still test the real output.</b> Whatever it produces, verify it the way you normally would — the factory documents the work, it doesn’t guarantee the result.</li>
+        <li><b>Grow it from real misses.</b> Each time the AI gets something wrong, add one line to a rules file. The factory gets smarter every time you use it.</li>
+      </ul>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <div class="big">Start small: one folder, one job, six stations. You can always add more workshops later.</div>
+    Field Guide to Building a Factory · plain-language edition · built to be printed, shared, and edited.
+  </footer>
+
+</div>
+
+<script>
+  // Staggered reveal on scroll (skipped automatically if reduced-motion is on, via CSS)
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function(el){ el.classList.remove('reveal'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ e.target.classList.add('revealed'); io.unobserve(e.target); }
+        });
+      }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+      items.forEach(function(el){ io.observe(el); });
+    }
+  })();
+
+  // Copy buttons
+  document.querySelectorAll('.copybtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.target);
+      if(!el) return;
+      var text = el.innerText;
+      var done = function(){ var o = btn.textContent; btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = o; }, 1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, done){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Environment — never commit real secrets; only .env.example belongs in the repo
+.env
+.env.local
+.env.*.local
+
+# Build / output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Stage run artifacts
+# The factory's stage output/ folders hold per-run material. Keep the folders
+# (via .gitkeep) but ignore everything an actual run drops into them, so audit
+# artifacts are stored deliberately in your DMS/SCM rather than committed by
+# accident. Remove these two lines if you DO want run outputs version-controlled.
+workspaces/*/stages/*/output/*
+!workspaces/*/stages/*/output/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

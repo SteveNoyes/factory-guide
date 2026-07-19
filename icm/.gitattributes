@@ -1,0 +1,16 @@
+# Normalize all text files to LF in the repository.
+* text=auto eol=lf
+
+# Markdown is the factory's primary content format — always LF.
+*.md text eol=lf
+
+# Shell scripts must be LF; PowerShell scripts are CRLF by convention.
+*.sh  text eol=lf
+*.ps1 text eol=crlf
+
+# Treat common binaries as binary (no EOL munging).
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
+*.zip binary
