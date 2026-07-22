@@ -167,7 +167,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Validate Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Validate role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste the inputs** in this order:
    - The approved user story (`02-story.md`)
@@ -250,4 +250,4 @@ The Validate Project's report is the single most important document for complian
 2. **Compliance flags get resolved with stakeholders, not in code.** The validator's job is to surface concerns; it is not qualified to judge whether a particular pattern meets MLR requirements or HIPAA expectations. When a compliance flag fires, route it to the right person before continuing the chain.
 3. **Every validation pass is saved, not overwritten.** If a feature needs three validation passes, you should have `07-validation.md`, `07-validation-v2.md`, and `07-validation-v3.md`. The progression from findings to clean-bill-of-health is the evidence that the process worked. Overwriting the early reports erases that evidence.
 
-Before saving any validation report into a context that will be reviewed externally (a client deliverable, an internal audit pack), confirm with your IT/security/compliance stakeholders that Claude Projects use is approved for the material being processed, and that the findings have been reviewed by a qualified human in addition to whatever automated review the chain produced. The validator surfaces concerns; it does not certify compliance.
+Before saving any validation report into a context that will be reviewed externally (a client deliverable, an internal audit pack), confirm with your IT/security/compliance stakeholders that your AI tool is approved for the material being processed, and that the findings have been reviewed by a qualified human in addition to whatever automated review the chain produced. The validator surfaces concerns; it does not certify compliance.

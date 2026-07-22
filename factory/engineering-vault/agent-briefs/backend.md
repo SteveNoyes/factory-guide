@@ -153,14 +153,14 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Backend Builder Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Backend Builder role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste the inputs** in this order:
    - The approved technical brief (`03-spec.md`)
    - The Researcher's findings (`01-research.md`)
    - Optionally, upload one or two existing backend feature files the Builder should pattern-match against
 4. **Read the scope restatement and pattern identification** (sections 1 and 2 of the Builder's response). This is your last cheap chance to correct course before code is generated. If the restatement misses something or the patterns are wrong, say so before code starts streaming.
-5. **Receive code as artifacts.** Claude Projects will produce each file as a separate artifact in the side panel. Save each one to the file path the Builder specifies, inside your working folder.
+5. **Receive code as artifacts.** Your AI assistant will produce each file as a separate output. Save each one to the file path the Builder specifies, inside your working folder.
 6. **Save the summary** as `04-backend-summary.md` in the feature folder (e.g. `features/2026-05-25-invoice-reminders/04-backend-summary.md`). This file is critical — the Frontend Builder needs it to know the API contract.
 7. **Run the local commands** the Builder specifies: `pnpm install && pnpm typecheck && pnpm lint && pnpm test`. If anything fails, paste the failure back into the same conversation and ask for a fix. Do not move on to the Frontend Builder until the backend is green.
 8. **Hand off to the Frontend Builder** by starting a new Frontend Builder conversation and pasting the approved spec, the Researcher's findings, and the backend summary.
@@ -220,4 +220,4 @@ Backend code in regulated-adjacent work has higher consequences than frontend co
 1. **"Never log raw request payloads."** This is a hard line. Logs that include raw payloads will leak PHI into observability systems that were never designed to hold it. If a unit test seems to rely on raw-payload logging for assertions, the test is wrong — fix the test.
 2. **"Enforce tenant isolation in services, not just routes."** Route-level checks fail when a service is invoked from a background job, a CLI, or another internal caller that bypasses the route layer. Service-level checks always run. This is one of those rules that costs nothing to follow and a lot to skip.
 
-Before saving any backend code into your real codebase, confirm with your IT/security/compliance stakeholders that Claude Projects use is approved for the content being processed — especially if the code path touches PHI.
+Before saving any backend code into your real codebase, confirm with your IT/security/compliance stakeholders that your AI tool is approved for the content being processed — especially if the code path touches PHI.

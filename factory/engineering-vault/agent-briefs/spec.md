@@ -171,7 +171,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Spec Writer Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Spec Writer role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste the inputs** in this order:
    - The approved user story (`02-story.md`)

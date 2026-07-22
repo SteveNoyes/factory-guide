@@ -162,7 +162,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Frontend Builder Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Frontend Builder role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste the inputs** in this order:
    - The approved technical brief (`03-spec.md`)
@@ -237,4 +237,4 @@ Frontend code has lower compliance stakes than backend code in most cases, but t
 1. **PHI display.** If any UI surface displays patient-identifying information, the surrounding context matters: who can see this screen, how long does the data stay on screen, is it captured in browser caches or screenshots, is it visible in the URL? The Frontend Builder will not automatically think about these — surface them in the brief and check the produced code against them.
 2. **Audit trail visibility.** If the feature touches audit-relevant actions (sending a reminder, approving a document, changing a status), the UI should clearly show what happened and when. "Reminder sent successfully" is fine for a flash message; the audit detail belongs in the data, not the UI, but the UI should not obscure the audit-relevant action behind ambiguous language ("Updated" when "Reminder sent at 10:42 AM" would be clearer).
 
-Beyond those: the same general rule applies. Before saving frontend code into your real codebase, confirm with your IT/security/compliance stakeholders that Claude Projects use is approved for the content being processed.
+Beyond those: the same general rule applies. Before saving frontend code into your real codebase, confirm with your IT/security/compliance stakeholders that your AI tool is approved for the content being processed.

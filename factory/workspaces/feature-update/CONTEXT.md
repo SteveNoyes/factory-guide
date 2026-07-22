@@ -9,8 +9,7 @@ deliberate differences from the other workspaces:
 - **Story and spec are combined** into a single `02-change-spec` stage with one
   gate. An update rarely needs a full user-story exercise separate from its
   technical brief. (If your team wants the two-gate rigor, splitting this back
-  into separate `story` and `spec` stages is a folder copy — see
-  `CONVERSION-NOTES.md` at the repo root.)
+  into separate `story` and `spec` stages is a folder copy.)
 - **The build stages are conditional.** Run `03-backend` only if the change
   touches the backend; run `04-frontend` only if it touches the frontend. Many
   updates touch one layer, not both. The research stage tells you which.

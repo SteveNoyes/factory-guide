@@ -128,7 +128,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Researcher Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Researcher role.**
 2. **Start a new conversation.** Do not reuse a previous conversation, even for a related feature — start clean every time.
 3. **Provide the feature idea** in 1–3 sentences. Example:
    > *"I want to add reminder emails for invoices that have been unpaid for more than 7 days."*
@@ -152,4 +152,4 @@ This file is a living artifact. As you run features through the chain, you will 
 
 ## Compliance reminder
 
-Before processing client code, regulated content, or anything that touches PHI through claude.ai Projects, confirm with your IT/security/compliance stakeholders that Projects use is approved for that material and that your plan's data-retention settings are appropriate.
+Before processing client code, regulated content, or anything that touches PHI through your AI tool, confirm with your IT/security/compliance stakeholders that AI tool use is approved for that material and that your plan's data-retention settings are appropriate.

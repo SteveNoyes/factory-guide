@@ -120,7 +120,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Story Writer Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Story Writer role.**
 2. **Start a new conversation.** Always start fresh — never reuse a conversation from a previous feature.
 3. **Paste the inputs** in this order:
    - The original feature idea

@@ -155,7 +155,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Test Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Test role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste the inputs** in this order:
    - The approved user story (`02-story.md`)
@@ -235,4 +235,4 @@ In regulated-adjacent work, the test artifacts and the coverage report are often
 2. **Do not edit the coverage report after Validate runs.** If the validator finds gaps, those gaps go into `07-validation.md`. The original `06-test-report.md` stays as the snapshot of what the Test Project saw — the audit trail is the sequence, not the latest version.
 3. **Name tests so a non-developer reviewer can follow them.** "Admin from Company A cannot trigger reminder for invoice belonging to Company B" is meaningful to a compliance reviewer. "test_tenant_403" is not. The test names are part of the audit artifact.
 
-Before saving test code into your real codebase, confirm with your IT/security/compliance stakeholders that Claude Projects use is approved for the content being processed — particularly if test fixtures contain PHI or other regulated data. Test fixtures should use synthetic data wherever possible.
+Before saving test code into your real codebase, confirm with your IT/security/compliance stakeholders that your AI tool is approved for the content being processed — particularly if test fixtures contain PHI or other regulated data. Test fixtures should use synthetic data wherever possible.

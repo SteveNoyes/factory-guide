@@ -14,7 +14,7 @@
 
 The Package Project reads this file at the start of every conversation. The conventions here are what the Package Project produces; they keep packages consistent across features so reviewers (and CI, and clients) know what to expect.
 
-The Package Project does *not* produce the `.zip` itself — claude.ai cannot package multi-file output. It produces the *recipe*: a file manifest, a build script, assembly instructions, and a release checklist that the user runs locally to produce the archive. This file defines the shape of the recipe.
+The Package Project does *not* produce the `.zip` itself — most AI tools cannot package multi-file output. It produces the *recipe*: a file manifest, a build script, assembly instructions, and a release checklist that the user runs locally to produce the archive. This file defines the shape of the recipe.
 
 This file pairs with:
 

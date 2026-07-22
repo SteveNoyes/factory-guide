@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -317,7 +317,7 @@
   .copybtn:hover{background:var(--accent-deep);}
   .copybtn:active{transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(0,0,0,.25);}
 
-  .template-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;}
+  .template-list{display:flex; flex-direction:column; gap:20px; margin-top:8px;}
   .tmpl h3{font-size:1.05rem; font-family:"Space Mono",monospace; font-weight:700; color:var(--accent-deep); letter-spacing:.02em;}
   .tmpl pre{font-size:12.5px; line-height:1.7;}
 
@@ -366,7 +366,7 @@
     .jc-body{grid-template-columns:1fr;}
     .jc-col{border-right:0; border-bottom:1.5px dashed var(--stroke);}
     .jc-col:last-child{border-bottom:0;}
-    .template-grid{grid-template-columns:1fr;}
+    .template-list{}
     .station{grid-template-columns:48px 1fr; gap:14px; padding:16px;}
     .station .badge{width:44px; height:44px; font-size:1rem;}
   }
@@ -393,16 +393,31 @@
 
   <!-- ======================= HERO ======================= -->
   <header class="hero">
+    <p style="font-family:'Space Mono',monospace; font-size:13px; letter-spacing:.08em;
+text-transform:uppercase; color:var(--ink-faint); margin:0 0 18px;">
+A plain-language guide to building an AI workflow with folders and text files
+</p>
     <div class="eyebrow">Field Guide <span class="doc">· no coding required</span></div>
     <h1>How to build a<br><span class="light">factory.</span></h1>
-    <p class="lede">A “factory” sounds technical. It isn’t. It’s just a <strong>folder of plain notes</strong> that walks your AI assistant through a job — one numbered step at a time — and <strong>stops for you to check the work</strong> between each step. This guide shows you how to build one yourself.</p>
+    <p class="lede">A “factory” is just a <strong>folder of plain notes</strong> that walks your AI assistant through a job — one numbered step at a time — and <strong>stops for you to check the work</strong> between each step. No coding. No install. One folder on your computer.</p>
     <div class="pills">
       <span class="pill"><b>0</b> apps to install</span>
       <span class="pill"><b>1</b> folder on your computer</span>
       <span class="pill">Folders + text files <b>only</b></span>
       <span class="pill">≈ <b>30 min</b> to your first one</span>
+      <span class="pill">For <b>anyone</b> who uses AI assistants</span>
     </div>
   </header>
+
+  <div style="background:var(--paper-2); border:2px solid var(--ink);
+border-radius:var(--r); padding:20px 24px; margin:10px 0 6px;
+box-shadow:var(--shadow-sm);">
+    <p style="margin:0; font-size:1.05rem; max-width:62ch;"><strong>What you'll
+    end up with:</strong> A folder on your desktop that contains everything your
+    AI assistant needs to do a job correctly — the rules, the steps, the reusable
+    parts, and a checkpoint between each step where you sign off. You build it
+    once, then use it for every new job of that type.</p>
+  </div>
 
   <hr class="rule">
 
@@ -415,6 +430,7 @@
     <p class="intro-p">Most people ask an AI for everything at once: <em>“Build me the whole thing.”</em> It often misunderstands, skips a step, or invents something. A <strong>factory</strong> fixes that by breaking the job into small, labeled stations and laying them out as folders on your computer.</p>
     <p class="intro-p">The AI opens the right folder, reads the short note inside, does <strong>only that one step</strong>, writes the result into an “out tray,” and then <strong>stops so you can look</strong>. You approve or correct it, and it moves to the next station. The folders <em>are</em> the machine — there’s nothing to install and nothing running in the background.</p>
     <p class="intro-p">Because every step’s instructions live in their own little file, the AI only ever loads what it needs for the step it’s on. That’s the whole trick: <strong>small notes, clear order, and a human checkpoint between every step.</strong></p>
+    <p class="intro-p"><strong>Example:</strong> If you ask an AI to "write me a landing page," it might miss your brand voice, skip mobile layout, or invent features you never mentioned. A factory breaks that into six small steps — explore what exists, clarify the offer, plan the layout, build it, review it, hand it off — and makes you check each one before the next begins. The result is closer to what you actually wanted, with a paper trail to prove it.</p>
   </section>
 
   <!-- ======================= BLUEPRINT ======================= -->
@@ -425,7 +441,7 @@
 
     <div class="blueprint">
       <div class="bp-head"><span>FIG. 1 — FACTORY FLOOR PLAN</span><span>folders &amp; notes only</span></div>
-      <svg viewBox="0 0 1000 470" role="img" aria-label="A schematic floor plan of an AI factory. A front-door card labeled CLAUDE.md (the master instructions) leads to a reception desk labeled CONTEXT.md (the directory). Three supply rooms sit along the top: a settings binder labeled _config, a supply room labeled shared, and a toolbox labeled skills. The largest area is a workshop labeled workspaces, containing an in-tray labeled input, a row of six numbered work stations labeled stages 01 through 06, and an out-tray labeled output.">
+      <svg viewBox="0 0 1000 470" role="img" aria-label="A schematic floor plan of an AI factory. A front-door card labeled INSTRUCTIONS.md (the master instructions) leads to a reception desk labeled CONTEXT.md (the directory). Three supply rooms sit along the top: a settings binder labeled _config, a supply room labeled shared, and a toolbox labeled skills. The largest area is a workshop labeled workspaces, containing an in-tray labeled input, a row of six numbered work stations labeled stages 01 through 06, and an out-tray labeled output.">
         <defs>
           <style>
             .rm{fill:none;stroke:#f3eee2;stroke-width:2;}
@@ -444,7 +460,7 @@
 
         <!-- front door card -->
         <rect class="accfill" x="20" y="24" width="210" height="86" rx="4"/>
-        <text class="lbl" x="34" y="52" style="fill:#e08a4f">CLAUDE.md</text>
+        <text class="lbl" x="34" y="52" style="fill:#e08a4f">INSTRUCTIONS.md</text>
         <text class="sub" x="34" y="72">▸ the master instructions</text>
         <text class="sub" x="34" y="90">▸ pinned to the front door</text>
 
@@ -535,9 +551,10 @@
     <h2>Every folder has a plain-English job.</h2>
     <div class="anatomy">
       <div class="part">
-        <span class="folder">CLAUDE.md</span>
-        <div class="role">The “Start Here” card</div>
-        <p>A note pinned to the front door. It tells the AI who it’s helping, how the place works, the naming habits, and the rules it must <em>never</em> break. This is the one note that’s always open.</p>
+        <span class="folder">INSTRUCTIONS.md</span>
+        <div class="role">The "Start Here" card</div>
+        <p>A note pinned to the front door. It tells the AI who it's helping, how the place works, the naming habits, and the rules it must <em>never</em> break. This is the one note that's always open.</p>
+        <p style="font-size:.88rem; color:var(--ink-faint); margin-top:6px;">Your AI tool may call this file something else (e.g. CLAUDE.md, AGENTS.md, .cursorrules). The name doesn't matter — the content does.</p>
       </div>
       <div class="part">
         <span class="folder">CONTEXT.md</span>
@@ -548,11 +565,13 @@
         <span class="folder">_config/</span>
         <div class="role">The settings binder</div>
         <p>The facts and rules you write down <em>once</em>: your tone of voice, your do’s and don’ts, any fixed values. Set it up at the start and reuse it on every job. Change a rule here and the whole factory follows it.</p>
+        <p style="font-size:.88rem; color:var(--ink-faint); margin-top:6px;">The underscore prefix means &quot;set it up once, then leave it alone.</p>
       </div>
       <div class="part">
         <span class="folder">shared/</span>
         <div class="role">The supply room</div>
         <p>Reusable parts, finished examples, and reference material — kept in <em>one</em> place so there’s a single correct copy of each. The AI pulls from here instead of reinventing things.</p>
+        <p style="font-size:.88rem; color:var(--ink-faint); margin-top:6px;">&quot;shared&quot; = one correct copy. If you find yourself duplicating a file, put it here instead.</p>
       </div>
       <div class="part">
         <span class="folder">skills/</span>
@@ -609,6 +628,7 @@
         <div><span class="verb">Deliver</span><h3>Hand off</h3><p>Produce the finished file plus a short summary of what changed and anything that still needs a human sign-off. Done.</p></div>
       </div>
     </div>
+    <p class="flow-intro" style="margin-top:18px;"><strong>When something goes wrong:</strong> If a station finds a defect that started upstream, it doesn't patch it in place. It reports the issue and routes it back to the station that owns it. This routing discipline is where the factory's real value lives — it keeps problems from compounding downstream.</p>
   </section>
 
   <!-- ======================= JOB CARD ======================= -->
@@ -640,7 +660,7 @@
   <!-- ======================= RULES ======================= -->
   <section class="reveal">
     <div class="sec-tag"><span class="num">06</span> Why it works</div>
-    <h2>Seven habits that make a factory reliable.</h2>
+    <h2>Habits that make a factory reliable.</h2>
     <div class="rules">
       <div class="rulecard"><b>Look before you build</b><span>No work happens until the plan is approved. Misunderstandings get caught while they’re still cheap to fix.</span></div>
       <div class="rulecard"><b>You’re the inspector</b><span>The AI recommends; <em>you</em> decide. There’s a human checkpoint after every station — never a straight shot to the end.</span></div>
@@ -650,6 +670,7 @@
       <div class="rulecard"><b>Only read what this step needs</b><span>Each note loads just its own materials, so the AI stays focused and doesn’t drift off course.</span></div>
       <div class="rulecard"><b>Set it up once, use it forever</b><span>You build the factory a single time. After that, every new job just runs through it.</span></div>
       <div class="rulecard"><b>Numbered order, every time</b><span>Folder numbers <em>are</em> the running order. The same job runs the same way, start to finish, repeatably.</span></div>
+      <div class="rulecard"><b>Fail small, fix cheap</b><span>Every checkpoint catches errors before they compound. A wrong assumption caught at station 01 costs minutes; the same assumption caught at station 06 costs hours. Short stages + frequent checks = cheap mistakes.</span></div>
     </div>
   </section>
 
@@ -683,8 +704,8 @@
         <div class="snum"></div>
         <div class="scontent">
           <h3>Write the “Start Here” card</h3>
-          <p>In <kbd>my-factory</kbd>, create a text file named <kbd>CLAUDE.md</kbd>. In plain words, tell the AI who it’s helping, that it should <strong>walk the stations in order and stop after each one</strong>, and list any rules it must never break. (Use the starter on the right.)</p>
-          <div class="howbox"><span class="h">How to make a text file</span><b>Windows:</b> open <em>Notepad</em>, then <em>Save As</em> and type the name with quotes — <kbd>"CLAUDE.md"</kbd> — so it doesn’t add “.txt”.&nbsp;&nbsp;<b>Mac:</b> open <em>TextEdit</em>, choose <em>Format → Make Plain Text</em>, then save as <kbd>CLAUDE.md</kbd>.</div>
+          <p>In <kbd>my-factory</kbd>, create a text file named <kbd>INSTRUCTIONS.md</kbd>. In plain words, tell the AI who it’s helping, that it should <strong>walk the stations in order and stop after each one</strong>, and list any rules it must never break. (Use the starter on the right.)</p>
+          <div class="howbox"><span class="h">How to make a text file</span><b>Windows:</b> open <em>Notepad</em>, then <em>Save As</em> and type the name with quotes — <kbd>"INSTRUCTIONS.md"</kbd> — so it doesn’t add “.txt”.&nbsp;&nbsp;<b>Mac:</b> open <em>TextEdit</em>, choose <em>Format → Make Plain Text</em>, then save as <kbd>INSTRUCTIONS.md</kbd>.</div>
         </div>
       </div>
 
@@ -716,7 +737,7 @@
         <div class="snum"></div>
         <div class="scontent">
           <h3>Connect it to your AI</h3>
-          <p>Open your AI assistant and start a <strong>Project</strong>. Paste the contents of your <kbd>CLAUDE.md</kbd> into its custom instructions so it’s always loaded. If your plan lets the AI read files on your computer, point it at the <kbd>my-factory</kbd> folder; if not, you can upload the folder or paste files in as you go.</p>
+          <p>Open your AI assistant and start a session. Paste the contents of your <kbd>INSTRUCTIONS.md</kbd> into your AI assistant's custom instructions or project settings so it’s always loaded. If your plan lets the AI read files on your computer, point it at the <kbd>my-factory</kbd> folder; if not, you can upload the folder or paste files in as you go.</p>
           <div class="howbox"><span class="h">Worth checking first</span> The exact way to give an AI access to a folder depends on the tool and your plan. If you’re in a workplace, confirm with whoever manages your software what’s allowed — especially before using any real or sensitive material.</div>
         </div>
       </div>
@@ -729,19 +750,25 @@
         </div>
       </div>
     </div>
+    <div class="howbox" style="margin-top:0;">
+      <span class="h">Common mistakes</span>
+      <b>Making notes too long.</b> Each station's note should fit on one screen. If it's longer than ~30 lines, split it.<br>
+      <b>Skipping checkpoints.</b> The checkpoints ARE the value. Running straight through defeats the purpose.<br>
+      <b>Loading everything at once.</b> The AI only reads what the current station asks for. Don't paste the whole factory into the chat.
+    </div>
   </section>
 
   <!-- ======================= STARTER FILES ======================= -->
   <section class="reveal">
     <div class="sec-tag"><span class="num">08</span> Copy-paste starters</div>
     <h2>The whole shape, ready to copy.</h2>
-    <p class="intro-p">Here’s the full folder layout and two starter notes. Copy the layout to picture the finished factory, then use the two templates to fill in your “Start Here” card and your first job card.</p>
+    <p class="intro-p">Here’s the full folder layout and a starter note for every file. Copy the layout to picture the finished factory, then use the templates to fill in each piece.</p>
 
     <div class="codeblock">
       <button class="copybtn" data-target="tree">Copy</button>
       <pre id="tree"><span class="c"># Your finished factory — every line is a folder or a plain text file</span>
 my-factory/
-├── <span class="f">CLAUDE.md</span>            <span class="c"># the "Start Here" card (also paste into your AI Project)</span>
+├── <span class="f">INSTRUCTIONS.md</span>      <span class="c"># the "Start Here" card (paste into your AI assistant)</span>
 ├── <span class="f">CONTEXT.md</span>           <span class="c"># the reception desk: which workshop for which job</span>
 ├── <span class="d">_config/</span>             <span class="c"># the settings binder — your rules &amp; facts, set once</span>
 │   ├── <span class="f">voice-and-rules.md</span>
@@ -766,9 +793,9 @@ my-factory/
             └── <span class="d">06-handoff/</span>   → <span class="f">CONTEXT.md</span></pre>
     </div>
 
-    <div class="template-grid">
+    <div class="template-list">
       <div class="tmpl codeblock">
-        <h3>Starter: CLAUDE.md</h3>
+        <h3>Starter: INSTRUCTIONS.md</h3>
         <button class="copybtn" data-target="t-claude">Copy</button>
         <pre id="t-claude"><span class="c"># My Factory — Start Here</span>
 
@@ -818,6 +845,199 @@ produce finished, double-checked work.
 <span class="c">## Stop</span>
 Show me the draft. I approve or
 correct it before station 05.</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: _config/voice-and-rules.md</h3>
+        <button class="copybtn" data-target="t-voice">Copy</button>
+        <pre id="t-voice"><span class="c"># Voice &amp; Rules</span>
+
+<span class="c">## Tone</span>
+- Be direct and specific.
+- Use plain language — no jargon
+  unless the user asked for it.
+- Be honest about uncertainty.
+
+<span class="c">## Do's</span>
+- Ask before assuming.
+- Show your work.
+- Flag risks early.
+
+<span class="c">## Don'ts</span>
+- Never invent facts. If something
+  is missing, ask.
+- Never skip a checkpoint.
+- Never modify _config/ files
+  without asking.
+
+<span class="c">## Formatting</span>
+- Use headings to organize long
+  outputs.
+- Use bullet points for lists.
+- Keep responses under 300 words
+  unless detail is requested.</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: _config/facts.md</h3>
+        <button class="copybtn" data-target="t-facts">Copy</button>
+        <pre id="t-facts"><span class="c"># Facts</span>
+
+<span class="c">## Product</span>
+- Name: [your product]
+- What it does: [one sentence]
+- Audience: [who uses it]
+
+<span class="c">## Key URLs / paths</span>
+- [Add any fixed references here]
+
+<span class="c">## Preferences</span>
+- Preferred stack / tools: [list]
+- Deployment target:
+  [e.g. local, cloud, specific platform]</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: skills/build-it/SKILL.md</h3>
+        <button class="copybtn" data-target="t-skill">Copy</button>
+        <pre id="t-skill"><span class="c"># Skill: Build It</span>
+
+<span class="c">## When to use</span>
+Use this when you have an approved
+plan and need to produce
+the deliverable.
+
+<span class="c">## Steps</span>
+1. Read the plan from output/03-plan.md.
+2. Read the rules from
+   _config/voice-and-rules.md.
+3. Reuse parts from shared/ where
+   possible.
+4. Build exactly what the plan
+   specifies.
+5. Check your work against the rules.
+6. Write the result to
+   output/04-draft.md.
+
+<span class="c">## Check</span>
+- Does the output match the plan?
+- Did you reuse shared parts instead
+  of reinventing?
+- Did you follow all rules from
+  _config/?</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: workshop CONTEXT.md</h3>
+        <button class="copybtn" data-target="t-workshop">Copy</button>
+        <pre id="t-workshop"><span class="c"># Workshop: my-first-job</span>
+
+<span class="c">## What this workshop does</span>
+[One sentence describing the job
+this workshop handles.]
+
+<span class="c">## Station map</span>
+| Stage | Name     | What it does                       |
+|-------|----------|------------------------------------|
+| 01    | Explore  | Read the request, look around.     |
+| 02    | Clarify  | Ask key questions, lock scope.     |
+| 03    | Plan     | Write the one-page plan.           |
+| 04    | Build    | Build to the approved plan.        |
+| 05    | Review   | Inspect the draft as fresh eyes.   |
+| 06    | Hand off | Produce the finished file.         |
+
+<span class="c">## How to use</span>
+1. Drop raw materials into input/.
+2. Start at stage 01.
+3. After each stage, stop and show
+   the result.
+4. Continue on "go."</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: 01-explore CONTEXT.md</h3>
+        <button class="copybtn" data-target="t-explore">Copy</button>
+        <pre id="t-explore"><span class="c"># Station 01: Explore</span>
+
+<span class="c">## Inputs (what to read first)</span>
+- input/  (the raw request)
+- shared/examples/  (existing examples,
+  if any)
+- shared/parts/  (reusable parts,
+  if any)
+
+<span class="c">## Process (what to do here)</span>
+1. Read the request carefully.
+2. Look through shared/ for anything
+   that already exists.
+3. Summarize what exists, what's
+   missing, and what's unclear.
+4. Do NOT build anything yet.
+
+<span class="c">## Outputs (what to produce)</span>
+- output/01-exploration.md
+  (summary of what you found, for
+  the next station)
+
+<span class="c">## Stop</span>
+Show me the exploration summary.
+I confirm you understood the request
+before moving to station 02.</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: 02-clarify CONTEXT.md</h3>
+        <button class="copybtn" data-target="t-clarify">Copy</button>
+        <pre id="t-clarify"><span class="c"># Station 02: Clarify</span>
+
+<span class="c">## Inputs (what to read first)</span>
+- output/01-exploration.md
+  (the exploration summary)
+- _config/facts.md  (product context)
+
+<span class="c">## Process (what to do here)</span>
+1. Read the exploration summary.
+2. Identify the 2-5 questions that
+   matter most.
+3. Ask me one question at a time.
+4. After all answers, lock the scope
+   in writing.
+
+<span class="c">## Outputs (what to produce)</span>
+- output/02-scope.md
+  (final scope: what's in, what's
+  out, acceptance criteria)
+
+<span class="c">## Stop</span>
+Show me the scope. I confirm it
+before you write the plan.</pre>
+      </div>
+
+      <div class="tmpl codeblock">
+        <h3>Starter: 03-plan CONTEXT.md</h3>
+        <button class="copybtn" data-target="t-plan">Copy</button>
+        <pre id="t-plan"><span class="c"># Station 03: Plan</span>
+
+<span class="c">## Inputs (what to read first)</span>
+- output/02-scope.md  (the locked scope)
+- _config/voice-and-rules.md
+  (the rules)
+- shared/parts/  (reusable components)
+
+<span class="c">## Process (what to do here)</span>
+1. Read the scope and the rules.
+2. List exactly what will be built.
+3. Note which shared parts to reuse.
+4. Write a one-page plan with clear
+   deliverables.
+
+<span class="c">## Outputs (what to produce)</span>
+- output/03-plan.md
+  (the plan, ready for approval)
+
+<span class="c">## Stop</span>
+Show me the plan. I approve or
+correct it before you build.</pre>
       </div>
     </div>
   </section>

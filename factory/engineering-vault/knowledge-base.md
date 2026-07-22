@@ -93,7 +93,7 @@ Write these first. Every other file references the stack, so settling it once re
 | Email | Resend | Only if app sends email |
 | Logging | Pino | Structured, fast |
 
-You can change any of these per project, but having a default means Claude doesn't have to guess.
+You can change any of these per project, but having a default means the AI assistant doesn't have to guess.
 
 **Tuning trigger:** If Builders keep producing code in versions or styles that don't match what you actually want to ship, the stack spec is the lever. Update here once and the change propagates everywhere.
 

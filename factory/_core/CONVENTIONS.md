@@ -1,8 +1,8 @@
 # Conventions
 
-The patterns every workspace in this factory follows. Adapted from the
-Interpreted Context Methodology (ICM): *folder structure as agent architecture*.
-These are old ideas — separation of concerns, one-way dependencies, canonical
+The patterns every workspace in this factory follows. The folder structure *is* the
+orchestration: numbering is execution order, boundaries are separation of
+concerns. These are old ideas — separation of concerns, one-way dependencies, canonical
 sources, pipe-and-filter architecture — applied to structuring context for an
 AI agent working a regulated software-engineering pipeline.
 

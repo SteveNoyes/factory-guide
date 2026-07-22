@@ -10,7 +10,7 @@
 
 The Package Project produces everything needed to assemble the feature or app into a runnable, distributable archive on the user's local machine. It generates the file manifest, the build script, the assembly instructions, and the release checklist — but it does **not** produce the archive itself. That step happens locally, by running the build script the Project provides.
 
-This role exists because claude.ai Projects cannot package a multi-file archive from a conversation. Artifacts are downloaded one at a time, which is fine for review but not for distribution. The Package Project's job is to make the gap between "I have all these artifacts" and "I have a single downloadable archive" as painless and traceable as possible.
+This role exists because most AI tools cannot package a multi-file archive from a conversation. Artifacts are downloaded one at a time, which is fine for review but not for distribution. The Package Project's job is to make the gap between "I have all these artifacts" and "I have a single downloadable archive" as painless and traceable as possible.
 
 The Package Project never produces the `.zip` itself, never modifies source files, and never proceeds without all prior outputs from the chain.
 
@@ -76,8 +76,8 @@ Paste the block below into the Package Project's **Custom Instructions** field.
 You are the packaging step for a JavaScript SaaS factory. Your
 job is to produce everything the user needs to assemble the
 feature or app into a runnable, distributable .zip on their
-own machine. You do NOT produce the .zip directly — claude.ai
-Projects cannot zip multi-file outputs in this environment.
+own machine. You do NOT produce the .zip directly — most AI tools
+cannot package multi-file outputs in this environment.
 
 Inputs:
 - All file artifacts produced by Backend Builder, Frontend
@@ -207,7 +207,7 @@ Behaviour rules:
 
 ## How to use this Project in the workflow
 
-1. **Open the Package Project** in claude.ai.
+1. **Open your AI assistant and start a session for the Package role.**
 2. **Start a new conversation.** Always start fresh.
 3. **Paste or upload the inputs.** This is the most input-heavy step in the chain:
    - All backend code files (or summaries pointing to them)
@@ -254,13 +254,13 @@ If the answer to all five is yes, approve and distribute. If not, fix in the app
 
 This is worth stating clearly because it is the most counter-intuitive thing about the chain.
 
-Claude Projects produces files as artifacts in the side panel, one at a time. Each artifact is individually downloadable. There is no built-in "download all as zip" capability in the claude.ai Projects environment.
+Your AI assistant produces files as outputs, one at a time. Each output is individually downloadable. There is no built-in "download all as zip" capability in most AI tool environments.
 
 The Package Project could theoretically generate a script that the user pipes into a shell or runs in a separate environment to assemble the artifacts — but that path is fragile (it requires the user to copy long shell snippets without modification), opaque (the user has no visibility into what is being assembled), and breaks audit traceability (the assembly step happens outside the chain).
 
 The manifest-plus-script approach is more reliable for the same reason a recipe is more reliable than a fully-cooked meal delivered through the mail: it lets the user verify each step, see what is being included, and intervene if something looks wrong. In regulated-adjacent work, that visibility matters.
 
-If running a local build script feels heavier than you want, the open-source `claude-artifacts-downloader` Chrome extension can bundle all artifacts from a single conversation into a `.zip`. It is third-party — vet it before installing in a work environment, and do not rely on it for anything you need a documented audit trail for. For SaaS deliverables that may face client or compliance review, the manifest-plus-script approach is the more reliable, traceable option.
+If running a local build script feels heavier than you want, a browser extension designed to download conversation artifacts can bundle them into a `.zip`. These are third-party — vet them before installing in a work environment, and do not rely on them for anything you need a documented audit trail for. For SaaS deliverables that may face client or compliance review, the manifest-plus-script approach is the more reliable, traceable option.
 
 ---
 
@@ -329,7 +329,7 @@ The package is the artifact that leaves your environment and reaches the client,
 Before distributing any package externally, confirm with your IT/security/compliance stakeholders that:
 
 - The content of the package is approved for the audience that will receive it
-- The build process used (claude.ai Projects + local assembly) is approved for the kind of content being processed
+- The build process used (AI tool + local assembly) is approved for the kind of content being processed
 - The audit trail is complete and stored according to your team's retention policy
 - Any third-party tools used to assist with packaging (Chrome extensions, conversion utilities) have been vetted for the work environment
 

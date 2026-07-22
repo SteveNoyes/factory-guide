@@ -1,4 +1,4 @@
-# CLAUDE.md — SaaS Factory (ICM)
+# INSTRUCTIONS.md — SaaS Factory
 
 **You are an AI engineering agent working inside a staged, human-reviewed
 software factory for JavaScript / TypeScript SaaS work in a regulated
@@ -18,7 +18,7 @@ framework to configure and no server to run.
 ## The five layers
 
 ```
-Layer 0  CLAUDE.md (this file)        Where am I?              always
+Layer 0  INSTRUCTIONS.md (this file)        Where am I?              always
 Layer 1  workspaces/<ws>/CONTEXT.md   Where do I go?           on entry to a workspace
 Layer 2  .../stages/<NN>/CONTEXT.md   What do I do here?       per stage
 Layer 3  engineering-vault/**         What rules apply?        selectively, per the stage's Inputs table
